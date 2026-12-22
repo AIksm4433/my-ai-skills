@@ -1,7 +1,7 @@
 interface:
   display_name: AI 短剧导演
-  short_description: 中文导演分镜、动态表演、视频提示词与 MiniMax H3 投喂质检
-  default_prompt: 使用 $ai-short-drama-director 将我的剧本拆成可拍的导演分镜、中文提示词和 MiniMax H3 投产稿。
+  short_description: 真实运镜、中文连续分镜、MiniMax H3 双语提示词与实机验片
+  default_prompt: 使用 $ai-short-drama-director 将我的剧本拆成真实运镜的连续分镜、详细中文提示词和 MiniMax H3 英文投喂稿。
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:
