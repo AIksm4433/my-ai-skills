@@ -11,6 +11,9 @@
 | [Visual Skills：dramat​urgy](https://github.com/smixs/visual-skills/blob/main/video/references/dramaturgy.md) | 戏剧功能、调度、镜头运动动机、物理细节、节奏 | 通用电影方法，不直接采用 Seedance 语法。作者资料 CC BY 4.0；此处原创归纳并注明出处 |
 | [Forest Laoli H3：导演前置决策](https://github.com/lixiaoxiao9888-create/forest-laoli-h3/blob/main/forest-laoli-h3/references/h3-director-mindset.md) · [空间状态](https://github.com/lixiaoxiao9888-create/forest-laoli-h3/blob/main/forest-laoli-h3/references/spatial-anchor-and-hold.md) | 连续性账本、可变道具、跨段锚与资源分离，预检思路 | 经验和 lint 自述；不采用未验证的米数、词根绝对禁令、固定镜头人数、固定物理上限或 480p 必可用断言 |
 | [Fight Prompt Director](https://github.com/irenerachel/fight-prompt-director/blob/main/SKILL.md) · [场面因果设计](https://github.com/irenerachel/fight-prompt-director/blob/main/references/fight-design.md) | 目标、动作差异、起动→接触/反应→空间后果，速度和紧张程度独立 | 动作编排框架，未证实固定招式数或超短切点对所有 H3 版本可行 |
+| [Acheng Director](https://github.com/AharaOoO/acheng-director-skill) · [分镜与运镜规范](https://github.com/AharaOoO/acheng-director-skill/blob/main/references/20-storyboard-compiler.md) · [动作编排](https://github.com/AharaOoO/acheng-director-skill/blob/main/references/40-action-choreography.md) | 真实机身路径、运动白模索引作为导演参考、轴线/视差、动作接触→反冲→下一拍 | 阅读文档和索引，不声称看过所有白模视频，不把内部编号/数值器材参数直接塞模型；未用当前 H3 工作流实测 |
+
+用户提供的优秀提示词案例与自身项目 V4 文字修订：提炼中文自然段格式、动作触发运镜、连续终态和原参考身份保留。案例文本的满意反馈只证明用户认可表达方式，不是 MiniMax H3 实测结果；不将个人项目正文和附件纳入公开通用 Skill。
 
 ## 冲突处理
 
