@@ -42,6 +42,7 @@ def lint(project):
     if not nonempty(project.get("model")): fail("project","model required")
     if not isinstance(project.get("aspect"), str) or not re.fullmatch(r"[1-9]\d*:[1-9]\d*",project["aspect"]):
         fail("project","aspect must be explicit, e.g. 16:9")
+    integrated = project.get("prompt_format")=="integrated-v4"
     segments = project.get("segments")
     if not isinstance(segments,list) or not segments: return errors+["segments must be a nonempty list"],warnings
     all_ids, previous = set(), None
@@ -93,7 +94,7 @@ def lint(project):
             if not integer(a) or not integer(b) or a != cursor or b <= a or b>duration:
                 fail(sw,f"invalid timeline, expected start {cursor}ms, end within duration")
             if integer(b): cursor=b
-            for key in SHOT_FIELDS:
+            for key in SHOT_FIELDS + (("scale_cn","angle_cn") if integrated else ()):
                 if not nonempty(shot.get(key)) or not CHINESE.search(shot[key]): fail(sw,f"{key}: concrete Chinese description required")
                 elif RE_FOCAL.search(shot[key]):
                     if key=="camera_cn" or FOCAL_CONTEXT.search(shot[key]) or "焦距" in shot[key]: fail(sw,f"{key}: numerical mm/focal-length language forbidden")
@@ -164,6 +165,14 @@ def lint(project):
                 if not timed: warn(where,f"Chinese shot {idx+1} header time range not machine-readable; verify manually")
                 elif [to_ms(t) for t in timed.groups()]!=[shot.get("start_ms"),shot.get("end_ms")]:
                     fail(where,f"Chinese shot {idx+1} time range mismatch")
+                if integrated:
+                    # V4 human-facing format: verify the three labels in order,
+                    # not the aesthetic quality or actual camera movement.
+                    fmt=re.search(r"(?m)^景别[：:]\s*([^\n]+)\n\s*拍摄角度[：:]\s*([^\n]+)\n\s*运镜及提示词[：:]\s*(\S[\s\S]*)",block)
+                    if not fmt or not CHINESE.search(fmt.group(3)):
+                        fail(where,f"Chinese shot {idx+1} missing integrated-v4 labels or body")
+                    elif fmt.group(1).strip()!=str(shot.get("scale_cn","")).strip() or fmt.group(2).strip()!=str(shot.get("angle_cn","")).strip():
+                        fail(where,f"Chinese shot {idx+1} integrated-v4 framing/angle mismatch")
                 for line in shot.get("dialogue",[]) if isinstance(shot.get("dialogue",[]),list) else []:
                     if isinstance(line,dict) and nonempty(line.get("text")) and line["text"] not in block:
                         fail(where,f"Chinese shot {idx+1} missing original dialogue")
@@ -291,6 +300,19 @@ N/A"""}]}
       ("unexplained state",modify(lambda x:x["shots"][0].update(changes={})),"unexplained"),
       ("wrong speaker",modify(lambda x:x.update(prompt_en=x["prompt_en"].replace("(S1)","(S3)"))),"speaker ID"),
       ("language",modify(lambda x:x.update(prompt_en=x["prompt_en"].replace("Live-action","真人影视"))),"unquoted Chinese")]
+    v4=copy.deepcopy(b)
+    v4["prompt_format"]="integrated-v4"
+    x=v4["segments"][0]
+    for sh in x["shots"]:
+        sh.update(scale_cn="中景",angle_cn="侧前方")
+    x["prompt_cn"]=re.sub(r"(镜头\d+ [^\n]+?秒：)",r"\1\n景别：中景\n拍摄角度：侧前方\n运镜及提示词：",x["prompt_cn"])
+    tests.append(("valid integrated V4 format",v4,None))
+    missing=copy.deepcopy(v4)
+    missing["segments"][0]["prompt_cn"]=missing["segments"][0]["prompt_cn"].replace("运镜及提示词：","其他：",1)
+    tests.append(("missing integrated V4 heading",missing,"missing integrated-v4 labels"))
+    mismatch=copy.deepcopy(v4)
+    mismatch["segments"][0]["shots"][0]["angle_cn"]="背面"
+    tests.append(("integrated V4 inconsistent angle",mismatch,"framing/angle mismatch"))
     # Base mode fixture from same shot plan; remove reference-format fields and labels.
     base=copy.deepcopy(b); s=base["segments"][0]
     s["mode"]="T2VA";s["refs"]=[]
