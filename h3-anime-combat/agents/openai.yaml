@@ -1,0 +1,13 @@
+interface:
+  display_name: H3 动漫打斗导演
+  short_description: 拆解二维打斗参考片，编排双人攻防、运镜与冲击帧，输出 H3 分镜提示词
+  default_prompt: 用 $h3-anime-combat 为我的双人对打编排一段十秒的二维动画，写出可直接粘贴的中文提示词。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
